@@ -1,0 +1,11 @@
+[Unit]
+Description=rtl_433 SDR Sender Daemon
+After=network-online.target
+[Service]
+ExecStart=/usr/bin/rtl_433 -C customary -F "mqtt://IP ADDRESS OR DOMAIN:1883,user=USER,pass=PASSWORD"
+Restart=on-failure
+RestartSec=10s
+StartLimitIntervalSec=300
+StartLimitBurst=5
+[Install]
+WantedBy=multi-user.target
